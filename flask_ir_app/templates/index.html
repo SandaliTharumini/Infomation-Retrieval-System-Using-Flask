@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern IR System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Intelligent Search System</h1>
+            <p>Discover relevant information from our document collection using advanced retrieval algorithms</p>
+        </header>
+
+        <div class="search-container">
+            <form method="POST" class="search-form">
+                <input type="text" name="query" class="search-input" placeholder="Enter your search query..." value="{{ query }}" required>
+                <button type="submit" class="search-button">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </form>
+        </div>
+
+        {% if results %}
+        <div class="results-container">
+            <div class="results-header">
+                <h2>Results for "{{ query }}"</h2>
+                <span class="results-count">{{ results|length }} results</span>
+            </div>
+            <ul class="results-list">
+                {% for r in results %}
+                <li class="result-item">
+                    <div class="result-header">
+                        <h3 class="result-title">{{ loop.index }}. {{ r.doc }}</h3>
+                        <span class="result-score">Score: {{ "%.6f"|format(r.score) }}</span>
+                    </div>
+                    <div class="result-content">
+                        {{ r.content|safe }}
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% elif query %}
+        <div class="results-container">
+            <div class="no-results">
+                <i class="fas fa-search"></i>
+                <h3>No results found</h3>
+                <p>We couldn't find any documents matching "{{ query }}"</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <footer>
+            <p>Modern Information Retrieval System &copy; 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
